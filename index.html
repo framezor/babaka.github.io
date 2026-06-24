@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="babaka.dev — Fullstack Developer. Сайты, приложения, боты."/>
+<title>babaka.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: rgba(255,255,255,0.45);
+  --dim: rgba(255,255,255,0.10);
+  --accent: #00ffcc;
+  --accent-dim: rgba(0,255,204,0.12);
+  --warn: #ff8c42;
+  --warn-dim: rgba(255,140,66,0.12);
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --font-display: 'Unbounded', 'JetBrains Mono', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+/* ─── PIXEL CANVAS BACKGROUND ─── */
+#world {
+  position: fixed; inset: 0; z-index: 0;
+  display: block;
+  filter: blur(4px) brightness(0.55);
+}
+
+/* ─── HEADER ─── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.9) 70%, transparent);
+  backdrop-filter: blur(12px);
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 18px;
+  letter-spacing: -0.3px;
+}
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 28px; }
+nav a {
+  color: var(--muted); text-decoration: none;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav a:hover, nav a.active { color: var(--fg); }
+
+/* ─── SECTIONS ─── */
+section {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 100px 40px;
+  position: relative; z-index: 1;
+}
+.container {
+  width: 100%; max-width: 780px;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 44px;
+}
+
+/* ─── HERO ─── */
+#hero .container { text-align: left; }
+.tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  padding: 6px 14px;
+  margin-bottom: 28px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: clamp(32px, 6vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 22px;
+}
+h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 16px; font-weight: 400;
+  color: var(--muted);
+  max-width: 540px;
+  line-height: 1.8;
+}
+.hero-sub strong { color: var(--fg); font-weight: 600; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 36px;
+  font-family: var(--font-mono);
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  color: #000; background: var(--accent);
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,255,204,0.3);
+}
+.scroll-hint {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; letter-spacing: 3px;
+  color: rgba(255,255,255,0.15);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.55; }
+}
+
+/* ─── SKILLS ─── */
+#skills .container { text-align: left; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600; font-size: clamp(22px, 3.5vw, 36px);
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+.section-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--warn);
+  margin-bottom: 32px;
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 28px;
+}
+.skill-item { position: relative; }
+.skill-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 6px;
+}
+.skill-name {
+  font-size: 13px; font-weight: 500;
+  color: var(--fg);
+}
+.skill-val {
+  font-size: 11px; font-weight: 400;
+  color: var(--muted);
+}
+.skill-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.skill-fill.visible { width: var(--w); }
+
+.skill-fill._html { background: #e34c26; }
+.skill-fill._js   { background: #f0db4f; }
+.skill-fill._react{ background: #00b4d8; }
+.skill-fill._ts   { background: #3178c6; }
+.skill-fill._node { background: #68a063; }
+.skill-fill._figma{ background: #a259ff; }
+
+.skills-text {
+  margin-top: 32px;
+  font-size: 14px; color: var(--muted);
+  line-height: 1.9;
+}
+.skills-text mark {
+  background: transparent; color: var(--accent); font-weight: 600;
+}
+
+/* ─── SERVICES ─── */
+.service-list {
+  display: grid; gap: 10px;
+}
+.service-card {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,0.015);
+  transition: all 0.25s;
+}
+.service-card:hover {
+  border-color: var(--accent-dim);
+  background: var(--accent-dim);
+  transform: translateX(8px);
+}
+.service-icon {
+  font-size: 22px;
+  width: 36px; text-align: center;
+  flex-shrink: 0;
+}
+.service-info { flex: 1; min-width: 0; }
+.service-name {
+  font-size: 14px; font-weight: 600; color: var(--fg);
+}
+.service-desc {
+  font-size: 12px; color: var(--muted); margin-top: 3px;
+}
+.service-price {
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  padding: 6px 14px;
+  border: 1px solid var(--accent-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.services-note {
+  margin-top: 18px;
+  font-size: 12px; color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ─── CONTACT ─── */
+#contact .container { text-align: left; }
+.contact-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.contact-avatar {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--accent), #00b8a9);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.contact-body { flex: 1; }
+.contact-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--warn);
+  margin-bottom: 12px;
+}
+.contact-msg {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.contact-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 1px;
+  color: #000; background: var(--accent);
+  padding: 13px 24px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,255,204,0.3);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center; padding: 40px;
+  font-size: 10px; color: var(--dim);
+  letter-spacing: 2px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  header { padding: 16px 20px; }
+  nav { gap: 16px; }
+  nav a { font-size: 10px; }
+  section { padding: 80px 20px; }
+  .container { padding: 32px 22px; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .contact-card { flex-direction: column; align-items: center; text-align: center; }
+  .service-card { flex-wrap: wrap; }
+}
+
+/* ─── FADE-IN ON SCROLL ─── */
+.fade-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<canvas id="world"></canvas>
+
+<header>
+  <div class="logo">babaka<span>.dev</span></div>
+  <nav>
+    <a href="#hero">Главная</a>
+    <a href="#skills">Стек</a>
+    <a href="#services">Услуги</a>
+    <a href="#contact">Связь</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container fade-section">
+    <div class="tag">Available for work</div>
+    <h1>Создаю<br><span>цифровые</span> продукты</h1>
+    <p class="hero-sub">
+      Fullstack-разработчик. Делаю сайты, веб-приложения и ботов, которые работают на результат. <strong>Сроки, качество, чистая архитектура.</strong>
+    </p>
+    <a href="https://t.me/babaka1337" target="_blank" rel="noopener" class="hero-cta">Написать в Telegram →</a>
+  </div>
+  <div class="scroll-hint">СКРОЛЛЬ ↓</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container fade-section">
+    <div class="section-tag">Технологии</div>
+    <h2>Чем я занимаюсь</h2>
+    <div class="skill-grid" style="margin-top:28px">
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">HTML / CSS</span><span class="skill-val">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill _html" data-w="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">JavaScript</span><span class="skill-val">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill _js" data-w="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">React / Next.js</span><span class="skill-val">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill _react" data-w="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">TypeScript</span><span class="skill-val">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill _ts" data-w="82"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Node.js</span><span class="skill-val">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill _node" data-w="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span class="skill-name">Figma → Код</span><span class="skill-val">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill _figma" data-w="88"></div></div>
+      </div>
+    </div>
+    <p class="skills-text">
+      <mark>✓</mark> Pixel-perfect вёрстка &nbsp;
+      <mark>✓</mark> Адаптивный дизайн &nbsp;
+      <mark>✓</mark> Чистый код<br/>
+      <mark>✓</mark> SEO-оптимизация &nbsp;
+      <mark>✓</mark> Кросс-браузерность &nbsp;
+      <mark>✓</mark> Архитектура проектов
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container fade-section">
+    <div class="section-tag">Услуги и цены</div>
+    <h2>Что я делаю</h2>
+    <div class="service-list" style="margin-top:28px">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <div class="service-info">
+          <div class="service-name">Лендинг</div>
+          <div class="service-desc">Продающая страница — от 3 дней</div>
+        </div>
+        <div class="service-price">от 10 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <div class="service-info">
+          <div class="service-name">Корпоративный сайт</div>
+          <div class="service-desc">Имидж, блог, команда — до 7 дней</div>
+        </div>
+        <div class="service-price">от 30 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <div class="service-info">
+          <div class="service-name">Веб-приложение</div>
+          <div class="service-desc">React, админка, дашборды — от 2 недель</div>
+        </div>
+        <div class="service-price">от 60 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-info">
+          <div class="service-name">Редизайн</div>
+          <div class="service-desc">Переделать или ускорить — от 3 дней</div>
+        </div>
+        <div class="service-price">от 15 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <div class="service-info">
+          <div class="service-name">Telegram-бот</div>
+          <div class="service-desc">Автоматизация, AI, приём заказов — от 4 дней</div>
+        </div>
+        <div class="service-price">от 12 000 ₽</div>
+      </div>
+    </div>
+    <p class="services-note">
+      💡 Адаптив под телефон, базовое SEO и деплой — в подарок.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container fade-section">
+    <div class="section-tag">Связаться</div>
+    <h2>Начнём проект</h2>
+    <div class="contact-card" style="margin-top:28px">
+      <div class="contact-avatar">👾</div>
+      <div class="contact-body">
+        <div class="contact-tag">Напиши мне</div>
+        <p class="contact-msg">
+          Открыт к новым проектам. Расскажи про задачу — обсудим детали, сроки и бюджет.
+        </p>
+        <a href="https://t.me/babaka1337" target="_blank" rel="noopener" class="contact-btn">💬 @babaka1337</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 babaka.dev
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   PIXEL ART BACKGROUND — CANVAS SCENES
+   ═══════════════════════════════════════ */
+const C = document.getElementById('world');
+const cx = C.getContext('2d');
+let W, H;
+
+function rsz() { W = C.width = innerWidth; H = C.height = innerHeight; }
+window.addEventListener('resize', rsz);
+rsz();
+
+/* ── SCROLL TRACKING ── */
+let sp = 0, tp = 0;
+window.addEventListener('scroll', () => {
+  const mx = document.documentElement.scrollHeight - innerHeight;
+  tp = mx ? Math.min(pageYOffset / mx, 1) : 0;
+}, { passive: true });
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+const range = (p, lo, hi, vl, vh) => lerp(vl, vh, (clamp(p, lo, hi) - lo) / (hi - lo));
+const rand = (a, b) => Math.random() * (b - a) + a;
+
+/* ── PIXEL DRAW HELPERS ── */
+const pr = (x, y, w, h, c) => { cx.fillStyle = c; cx.fillRect(~~x, ~~y, ~~w, ~~h); };
+
+function pcirc(x, y, r, c, filled = true) {
+  const step = Math.max(2, ~~(r / 4));
+  for (let dy = -r; dy <= r; dy += step)
+    for (let dx = -r; dx <= r; dx += step)
+      if (dx * dx + dy * dy <= r * r) {
+        cx.fillStyle = c; cx.fillRect(~~(x + dx), ~~(y + dy), step, step);
+      }
+}
+
+function ptxt(txt, x, y, sz, col, font = 'Press Start 2P') {
+  cx.font = `${sz}px ${font}`; cx.fillStyle = col; cx.fillText(txt, ~~x, ~~y);
+}
+
+function pline(x1, y1, x2, y2, c, w = 2) {
+  cx.strokeStyle = c; cx.lineWidth = w;
+  cx.beginPath(); cx.moveTo(~~x1, ~~y1); cx.lineTo(~~x2, ~~y2); cx.stroke();
+}
+
+/* ── PARTICLES ── */
+const particles = [];
+function addParticle(x, y, vx, vy, life, size, color) {
+  particles.push({ x, y, vx, vy, life, maxLife: life, size, color });
+}
+function updateParticles() {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy; p.vy += 0.08;
+    p.life--;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    const a = p.life / p.maxLife;
+    const sz = Math.max(1, ~~(p.size * a));
+    cx.globalAlpha = a * 0.85;
+    cx.fillStyle = p.color;
+    cx.fillRect(~~p.x, ~~p.y, sz, sz);
+    cx.globalAlpha = 1;
+  }
+}
+
+/* ── STARS ── */
+const stars = [];
+for (let i = 0; i < 200; i++) stars.push({
+  x: rand(0, 1), y: rand(0, 1), size: rand(1, 3),
+  twinkle: rand(0, Math.PI * 2), speed: rand(0.5, 2)
+});
+
+/* ── CLOUDS ── */
+const clouds = [];
+for (let i = 0; i < 8; i++) clouds.push({
+  x: rand(0, 1), y: rand(0.05, 0.25), speed: rand(0.00003, 0.00008),
+  w: rand(0.1, 0.22), alpha: rand(0.4, 0.85)
+});
+
+/* ── FIREFLIES ── */
+const flies = [];
+for (let i = 0; i < 40; i++) flies.push({
+  x: rand(0, 1), y: rand(0.4, 0.9),
+  vx: rand(-0.001, 0.001), vy: rand(-0.0005, 0.0005),
+  phase: rand(0, Math.PI * 2)
+});
+
+/* ── SCENE 0 OBJECTS ── */
+let steamT = 0;
+const codeLines = [
+  { txt: 'const site = new Site();', col: '#0ea5e9' },
+  { txt: '// дизайн → вёрстка → деплой', col: 'rgba(255,255,255,.4)' },
+  { txt: 'await build(site);', col: '#fbbf24' },
+  { txt: 'return { result: "wow" };', col: '#f59e0b' },
+  { txt: '// commit & push → live', col: 'rgba(255,255,255,.3)' },
+  { txt: 'git push origin main', col: '#a78bfa' },
+];
+let typeIdx = 0, typeChar = 0, typeTimer = 0;
+
+const cat = { x: 0.38, y: 0.58, dir: 1, walkT: 0, blinkT: 0, blink: false, targetX: 0.38 };
+
+/* ── SCENE 1 OBJECTS ── */
+const codeChars = [];
+for (let i = 0; i < 50; i++) codeChars.push({
+  x: rand(0, 1), y: rand(-1, 0),
+  speed: rand(0.003, 0.009),
+  char: ['{}', '</>', 'fn', '()', '&&', '||', '//', '**', '=>', ';'][~~rand(0, 10)],
+  col: ['#0ea5e9', '#fbbf24', '#f59e0b', '#a78bfa', '#22d3ee'][~~rand(0, 5)],
+  alpha: rand(0.3, 0.9)
+});
+
+/* ── SCENE 2 OBJECTS ── */
+const npc = { x: 0.7, y: 0.62, phase: 0 };
+const npcTalk = ['НУЖЕН САЙТ', 'ДЕДЛАЙН — ВЧЕРА', 'БЮДЖЕТ ЕСТЬ', 'ПОГНАЛИ!'];
+let npcBubbleT = 0;
+
+const bugs = [];
+for (let i = 0; i < 8; i++) bugs.push({
+  x: rand(0.1, 0.9), y: rand(0.3, 0.85),
+  vx: rand(-0.006, 0.006), vy: rand(-0.003, 0.003),
+  emoji: ['🐛', '🐞', '🦗', '🦟'][~~rand(0, 4)], dead: false, deathT: 0
+});
+
+/* ── SCENE 3 OBJECTS ── */
+const serverRacks = [];
+for (let i = 0; i < 5; i++) serverRacks.push({
+  x: 0.1 + i * 0.17, ledPhase: rand(0, Math.PI * 2),
+  errorLed: Math.random() > 0.7
+});
+
+/* ════════ SKY COLOR ════════ */
+function skyColor(p) {
+  const colors = [
+    [8, 10, 24], [18, 15, 44], [50, 32, 82],
+    [20, 16, 48], [10, 8, 28], [6, 5, 18],
+  ];
+  const times = [0, 0.15, 0.25, 0.5, 0.72, 1];
+  let lo = 0, hi = 1;
+  for (let i = 0; i < times.length - 1; i++) {
+    if (p >= times[i] && p <= times[i + 1]) { lo = i; hi = i + 1; break; }
+  }
+  const t = (p - times[lo]) / (times[hi] - times[lo]);
+  const ca = colors[lo], cb = colors[hi];
+  return [~~lerp(ca[0], cb[0], t), ~~lerp(ca[1], cb[1], t), ~~lerp(ca[2], cb[2], t)];
+}
+
+/* ════════ SCENE 0: MORNING ROOM ════════ */
+function drawMorning(p, t, alpha) {
+  if (alpha <= 0.01) return;
+  cx.globalAlpha = alpha;
+  const sky = skyColor(p);
+  pr(0, 0, W, H, `rgb(${sky[0]},${sky[1]},${sky[2]})`);
+
+  const starA = range(p, 0, 0.12, 1, 0.1);
+  stars.forEach(s => {
+    s.twinkle += 0.02 * s.speed;
+    const ta = starA * (0.4 + Math.sin(s.twinkle) * 0.35);
+    if (ta < 0.02) return;
+    cx.globalAlpha = alpha * ta;
+    cx.fillStyle = '#fff';
+    cx.fillRect(~~(s.x * W), ~~(s.y * H * 0.45), ~~s.size, ~~s.size);
+  });
+  cx.globalAlpha = alpha;
+
+  const moonA = range(p, 0, 0.15, 1, 0);
+  if (moonA > 0.02) {
+    cx.globalAlpha = alpha * moonA;
+    pcirc(W * 0.85, H * 0.1, 18, 'rgba(240,240,220,.9)');
+    pcirc(W * 0.85 + 8, H * 0.1 - 4, 13, `rgb(${sky[0]},${sky[1]},${sky[2]})`);
+    cx.globalAlpha = alpha;
+  }
+
+  const dawnA = range(p, 0.08, 0.22, 0, 1);
+  if (dawnA > 0.02) {
+    const grd = cx.createLinearGradient(0, H * 0.45, 0, H * 0.65);
+    grd.addColorStop(0, `rgba(255,120,60,${dawnA * 0.35})`);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = grd; cx.fillRect(0, H * 0.45, W, H * 0.2);
+  }
+
+  const bldgs = [
+    { x: 0.02, w: 0.07, h: 0.5, win: 6 }, { x: 0.10, w: 0.06, h: 0.38, win: 4 },
+    { x: 0.17, w: 0.11, h: 0.6, win: 8 }, { x: 0.29, w: 0.05, h: 0.32, win: 3 },
+    { x: 0.35, w: 0.09, h: 0.52, win: 6 }, { x: 0.45, w: 0.07, h: 0.44, win: 5 },
+    { x: 0.53, w: 0.05, h: 0.36, win: 4 }, { x: 0.59, w: 0.10, h: 0.58, win: 7 },
+    { x: 0.70, w: 0.06, h: 0.40, win: 5 }, { x: 0.77, w: 0.08, h: 0.48, win: 6 },
+    { x: 0.86, w: 0.07, h: 0.34, win: 4 }, { x: 0.94, w: 0.06, h: 0.42, win: 5 },
+  ];
+  const gndY = H * 0.68;
+  bldgs.forEach((b, bi) => {
+    const bx = b.x * W, bw = b.w * W, bh = b.h * gndY, by = gndY - bh;
+    pr(bx, by, bw, bh, 'rgba(14,16,28,.95)');
+    pr(bx, by, 2, bh, 'rgba(255,255,255,.04)');
+    const ww = Math.max(4, ~~(bw * 0.15)), wh = Math.max(4, ~~(bh / b.win * 0.4));
+    const wCols = Math.max(1, ~~(bw / (ww * 2.4)));
+    for (let row = 0; row < b.win; row++) {
+      for (let col = 0; col < wCols; col++) {
+        const wx = bx + (col * (bw / wCols)) + (bw / wCols - ww) * 0.5;
+        const wy = by + bh * 0.1 + (row * (bh * 0.8 / b.win));
+        const isLit = (bi * 13 + row * 7 + col * 3) % 11 > 4;
+        const flicker = isLit && Math.sin(t * 3 + (bi + row) * 2.1) > 0.6;
+        pr(wx, wy, ww, wh, flicker ? 'rgba(255,250,180,.9)' : isLit ? 'rgba(255,240,160,.55)' : 'rgba(20,18,45,.6)');
+        if (flicker) { cx.globalAlpha = alpha * 0.15; pr(wx - 2, wy - 2, ww + 4, wh + 4, 'rgba(255,240,100,1)'); cx.globalAlpha = alpha; }
+      }
+    }
+    if (bi % 3 === 0) pr(bx + bw * 0.5 - 1, by - 12, 2, 12, 'rgba(180,160,200,.5)');
+  });
+
+  const neons = [{ x: 0.38, y: 0.44, txt: '</CODE>', c: '#0ea5e9' }, { x: 0.63, y: 0.38, txt: 'BABAKA', c: '#f59e0b' }];
+  neons.forEach(n => {
+    const fl = Math.sin(t * 6 + n.x * 10) > 0.5;
+    cx.globalAlpha = alpha * (fl ? 0.85 : 0.2);
+    ptxt(n.txt, n.x * W, n.y * H, 9, n.c);
+    cx.globalAlpha = alpha;
+  });
+
+  const gg = cx.createLinearGradient(0, gndY, 0, H);
+  gg.addColorStop(0, '#121428'); gg.addColorStop(1, '#080c18');
+  cx.fillStyle = gg; cx.fillRect(0, gndY, W, H - gndY);
+  pr(0, gndY + 2, W, 3, 'rgba(255,255,255,.04)');
+
+  const roomX = W * 0.3, roomW = W * 0.68, roomY = H * 0.18, roomH = H * 0.75;
+  pr(roomX, roomY, roomW, roomH, 'rgba(16,18,32,.92)');
+  pr(roomX, roomY, 1, roomH, 'rgba(255,255,255,.06)');
+  pr(roomX, roomY + roomH - 20, roomW, 20, 'rgba(12,14,28,.8)');
+  pr(roomX, roomY + roomH - 21, roomW, 1, 'rgba(255,255,255,.05)');
+
+  const winX = roomX + 40, winY = roomY + 30, winW = 160, winH = 120;
+  pr(winX - 3, winY - 3, winW + 6, winH + 6, 'rgba(28,32,50,.8)');
+  pr(winX, winY, winW, winH, 'rgba(20,14,50,.7)');
+  pr(winX + winW / 2 - 1, winY, 2, winH, 'rgba(28,32,50,.9)');
+  pr(winX, winY + winH / 2 - 1, winW, 2, 'rgba(28,32,50,.9)');
+  if (dawnA > 0.01) {
+    const wgrd = cx.createLinearGradient(winX, winY, winX, winY + winH);
+    wgrd.addColorStop(0, `rgba(255,100,50,${dawnA * 0.18})`);
+    wgrd.addColorStop(1, `rgba(40,30,80,${dawnA * 0.08})`);
+    cx.fillStyle = wgrd; cx.fillRect(winX + 1, winY + 1, winW - 2, winH - 2);
+  }
+  pr(winX + 20, winY + 20, 18, 60, 'rgba(5,4,15,.9)'); pr(winX + 45, winY + 30, 12, 50, 'rgba(5,4,15,.9)');
+  pr(winX + 62, winY + 10, 22, 70, 'rgba(5,4,15,.9)'); pr(winX + 92, winY + 25, 15, 55, 'rgba(5,4,15,.9)');
+  pr(winX + 115, winY + 18, 20, 62, 'rgba(5,4,15,.9)');
+  for (let i = 0; i < 6; i++) pr(winX + 20 + i * 18, winY + 22 + ~~(i % 3) * 18, 3, 3, 'rgba(255,240,150,.5)');
+
+  const deskX = roomX + 20, deskY = roomY + roomH - 90, deskW = roomW - 40, deskH = 14;
+  pr(deskX, deskY, deskW, deskH, 'rgba(38,44,62,.95)');
+  pr(deskX, deskY, deskW, 2, 'rgba(255,255,255,.07)');
+  pr(deskX, deskY + deskH, 8, 50, 'rgba(30,34,48,.9)');
+  pr(deskX + deskW - 8, deskY + deskH, 8, 50, 'rgba(30,34,48,.9)');
+
+  const monX = deskX + 40, monY = deskY - 130, monW = 200, monH = 120;
+  pr(monX - 4, monY - 4, monW + 8, monH + 8, 'rgba(24,28,44,.95)');
+  pr(monX, monY, monW, monH, 'rgba(6,4,18,.98)');
+  cx.globalAlpha = alpha * 0.12;
+  pr(monX - 10, monY - 10, monW + 20, monH + 20, 'rgba(14,165,233,.5)');
+  cx.globalAlpha = alpha;
+  codeLines.forEach((line, i) => {
+    const visChars = i < typeIdx ? line.txt.length : (i === typeIdx ? typeChar : 0);
+    if (visChars <= 0) return;
+    cx.font = '7px "JetBrains Mono",monospace';
+    cx.fillStyle = line.col;
+    cx.fillText(line.txt.slice(0, visChars), monX + 8, monY + 16 + i * 17);
+  });
+  if (typeIdx < codeLines.length && ~~(t * 2) % 2 === 0) {
+    const cy2 = monY + 16 + typeIdx * 17, ccx = monX + 8 + typeChar * 5.5;
+    cx.fillStyle = '#0ea5e9'; cx.fillRect(~~ccx, ~~(cy2 - 10), 3, 11);
+  }
+  pr(monX + monW / 2 - 6, monY + monH, 12, 16, 'rgba(24,28,44,.9)');
+  pr(monX + monW / 2 - 22, monY + monH + 16, 44, 5, 'rgba(24,28,44,.9)');
+
+  const mugX = deskX + deskW - 80, mugY = deskY - 36;
+  pr(mugX, mugY + 8, 22, 22, 'rgba(44,50,70,.9)');
+  pr(mugX, mugY + 8, 22, 3, 'rgba(60,66,86,.8)');
+  pr(mugX + 22, mugY + 13, 6, 10, 'rgba(44,50,70,.7)');
+  pr(mugX + 4, mugY + 12, 14, 14, 'rgba(50,130,120,.4)');
+  steamT++;
+  if (steamT > 8) { steamT = 0; addParticle(mugX + 8 + rand(-3, 3), mugY + 6, rand(-0.3, 0.3), rand(-1.5, -0.5), 50, 3, 'rgba(200,200,255,.25)'); }
+
+  const shX = roomX + roomW - 90, shY = roomY + 40;
+  pr(shX, shY, 80, 120, 'rgba(28,32,48,.7)');
+  pr(shX, shY + 40, 80, 3, 'rgba(255,255,255,.05)');
+  pr(shX, shY + 80, 80, 3, 'rgba(255,255,255,.05)');
+  const bookCols = ['#e34c26', '#f0db4f', '#00b4d8', '#3178c6', '#a259ff', '#68a063', '#f59e0b', '#22d3ee'];
+  for (let i = 0; i < 6; i++) pr(shX + 4 + i * 11, shY + 10, 9, 28, bookCols[i]);
+  for (let i = 0; i < 5; i++) pr(shX + 4 + i * 13, shY + 50, 11, 26, bookCols[(i + 3) % 8]);
+
+  cat.walkT += 0.04;
+  if (Math.abs(cat.x - cat.targetX) < 0.005) cat.targetX = rand(0.32, 0.72);
+  cat.dir = cat.targetX > cat.x ? 1 : -1;
+  cat.x += cat.dir * 0.0008;
+  cat.blinkT += 0.025;
+  cat.blink = Math.sin(cat.blinkT * 5) > 0.85;
+  const catX = ~~(cat.x * W), catYY = deskY - 18;
+  cx.save(); cx.scale(cat.dir, 1); cx.translate(cat.dir < 0 ? -W : 0, 0);
+  const cx2 = cat.dir < 0 ? W - catX : catX;
+  pr(cx2 - 10, catYY, 20, 12, 'rgba(180,160,200,.9)');
+  pr(cx2 - 6, catYY - 10, 12, 10, 'rgba(180,160,200,.9)');
+  pr(cx2 - 10, catYY - 12, 4, 6, 'rgba(180,160,200,.85)');
+  pr(cx2 + 6, catYY - 12, 4, 6, 'rgba(180,160,200,.85)');
+  if (!cat.blink) {
+    pr(cx2 - 4, catYY - 8, 4, 4, 'rgba(14,165,233,.9)');
+    pr(cx2 + 2, catYY - 8, 4, 4, 'rgba(14,165,233,.9)');
+  }
+  const tailWag = Math.sin(cat.walkT) * 6;
+  pline(cx2 - 10, catYY + 6, cx2 - 20, catYY + tailWag, 'rgba(180,160,200,.8)', 2);
+  const legOff = Math.sin(cat.walkT) * 3;
+  pr(cx2 - 7, catYY + 10 + legOff, 3, 6, 'rgba(160,140,180,.8)');
+  pr(cx2 - 1, catYY + 10 - legOff, 3, 6, 'rgba(160,140,180,.8)');
+  pr(cx2 + 5, catYY + 10 + legOff, 3, 6, 'rgba(160,140,180,.8)');
+  cx.restore();
+
+  const lampX = deskX + 8, lampY = deskY - 80;
+  pr(lampX + 8, deskY - 20, 4, 20, 'rgba(40,46,64,.8)');
+  pr(lampX, lampY, 20, 12, 'rgba(38,44,58,.8)');
+  cx.globalAlpha = alpha * 0.08;
+  const lg = cx.createRadialGradient(lampX + 10, lampY + 12, 0, lampX + 10, lampY + 12, 70);
+  lg.addColorStop(0, 'rgba(255,250,200,.9)'); lg.addColorStop(1, 'rgba(255,250,200,0)');
+  cx.fillStyle = lg; cx.fillRect(lampX - 40, lampY, 80, 80);
+  cx.globalAlpha = alpha;
+  pr(lampX + 6, lampY + 3, 8, 6, 'rgba(255,250,200,.6)');
+
+  const kbX = deskX + 44, kbY = deskY - 12;
+  pr(kbX, kbY, 150, 10, 'rgba(22,26,40,.95)');
+  for (let i = 0; i < 15; i++) for (let j = 0; j < 3; j++) pr(kbX + 4 + i * 9, kbY + 2 + j * 3, 7, 2, 'rgba(255,255,255,.06)');
+
+  typeTimer++;
+  if (typeTimer > 3 && typeIdx < codeLines.length) {
+    typeTimer = 0; typeChar++;
+    if (typeChar > codeLines[typeIdx].txt.length) { typeChar = 0; typeIdx++; }
+  }
+  cx.globalAlpha = 1;
+}
+
+/* ════════ SCENE 1: CODING ════════ */
+function drawCoding(p, t, alpha) {
+  if (alpha <= 0.01) return;
+  cx.globalAlpha = alpha;
+  const sky = skyColor(p);
+  pr(0, 0, W, H, `rgb(${sky[0]},${sky[1]},${sky[2]})`);
+
+  stars.forEach(s => {
+    s.twinkle += 0.015 * s.speed;
+    const ta = 0.3 + Math.sin(s.twinkle) * 0.25;
+    cx.globalAlpha = alpha * ta * 0.5;
+    cx.fillStyle = '#fff';
+    cx.fillRect(~~(s.x * W), ~~(s.y * H * 0.45), ~~s.size, ~~s.size);
+  });
+  cx.globalAlpha = alpha;
+
+  const scrX = W * 0.05, scrY = H * 0.06, scrW = W * 0.9, scrH = H * 0.82;
+  pr(scrX - 4, scrY - 4, scrW + 8, scrH + 8, 'rgba(22,28,44,.95)');
+  pr(scrX, scrY, scrW, scrH, 'rgba(6,4,16,.98)');
+  cx.globalAlpha = alpha * 0.04;
+  for (let sy = scrY; sy < scrY + scrH; sy += 4) pr(scrX, sy, scrW, 1, 'rgba(255,255,255,1)');
+  cx.globalAlpha = alpha;
+  cx.globalAlpha = alpha * 0.08;
+  pr(scrX, scrY, scrW, 2, 'rgba(14,165,233,.9)');
+  pr(scrX, scrY + scrH - 2, scrW, 2, 'rgba(14,165,233,.9)');
+  cx.globalAlpha = alpha;
+
+  codeChars.forEach(ch => {
+    ch.y += ch.speed;
+    if (ch.y > 1.1) { ch.y = -rand(0.1, 0.5); ch.x = rand(0, 1); }
+    cx.globalAlpha = alpha * ch.alpha;
+    ptxt(ch.char, ch.x * scrW + scrX, ch.y * scrH + scrY, 10, ch.col, 'JetBrains Mono');
+    cx.globalAlpha = alpha;
+  });
+
+  const lines = [
+    ['#a78bfa', 'import ', '#fbbf24', '{ Site } ', '#a78bfa', 'from ', '#68a063', "'babaka'"],
+    [''],
+    ['#a78bfa', 'const ', '#fbbf24', 'portfolio ', '#fff', '= ', '#a78bfa', 'new ', '#22d3ee', 'Site', '#fff', '({'],
+    ['#fff', '  name: ', '#68a063', "'babaka.dev'", ','],
+    ['#fff', '  stack: ', '#f59e0b', '[React, TS, Node]', ','],
+    ['#fff', '  speed: ', '#22d3ee', '"мгновенно"', ','],
+    ['#fff', '});'],
+    [''],
+    ['#64748b', '// deploy → profit 🚀'],
+    ['#a78bfa', 'await ', '#fbbf24', 'portfolio', '.', '#f0c040', 'deploy', '#fff', '();'],
+  ];
+  const lStart = scrY + 30;
+  lines.forEach((parts, i) => {
+    let xoff = 0;
+    if (parts.length === 1) { ptxt(parts[0], scrX + 20, lStart + i * 22, 10, parts[0], 'JetBrains Mono'); return; }
+    for (let j = 0; j < parts.length; j += 2) {
+      cx.font = '10px "JetBrains Mono",monospace';
+      cx.fillStyle = parts[j]; cx.fillText(parts[j + 1] || '', scrX + 20 + xoff, lStart + i * 22);
+      xoff += (parts[j + 1] || '').length * 6.6;
+    }
+  });
+  const activeLine = ~~(t * 0.5) % lines.length;
+  cx.globalAlpha = alpha * 0.06;
+  pr(scrX, lStart + activeLine * 22 - 12, scrW, 16, 'rgba(14,165,233,.5)');
+  cx.globalAlpha = alpha;
+
+  bugs.forEach((bug, bi) => {
+    if (bug.dead) return;
+    bug.x += bug.vx; bug.y += bug.vy;
+    if (bug.x < 0.05 || bug.x > 0.95) bug.vx *= -1;
+    if (bug.y < 0.1 || bug.y > 0.9) bug.vy *= -1;
+    if (Math.random() > 0.98) { bug.vx += rand(-0.003, 0.003); bug.vy += rand(-0.002, 0.002); }
+    cx.fillText(bug.emoji, ~~(bug.x * W), ~~(bug.y * H));
+    const bx = ~~(bug.x * W) - 15, by = ~~(bug.y * H) - 22;
+    pr(bx, by, 30, 4, 'rgba(255,0,0,.4)');
+    pr(bx, by, ~~(30 * (1 - bi / 8)), 4, 'rgba(14,165,233,.7)');
+  });
+
+  const termY = scrY + scrH - 70;
+  pr(scrX + 2, termY, scrW - 4, 66, 'rgba(0,0,0,.8)');
+  pr(scrX + 2, termY, scrW - 4, 1, 'rgba(14,165,233,.2)');
+  ptxt('$ git push origin main', scrX + 14, termY + 16, 9, '#00ff80', 'JetBrains Mono');
+  const dots3 = ['.', '..', '...'][~~(t * 2) % 3];
+  ptxt(`building${dots3}`, scrX + 14, termY + 33, 9, 'rgba(0,255,128,.5)', 'JetBrains Mono');
+  if (p > 0.38) ptxt('✓ build complete 2.3s', scrX + 14, termY + 50, 9, '#00ff80', 'JetBrains Mono');
+
+  pr(scrX, scrY + scrH - 16, scrW, 16, 'rgba(18,22,36,.95)');
+  const statusItems = ['babaka.dev', 'main', 'React · TS · Node', 'Ln 24, Col 18', 'UTF-8'];
+  let sxoff = scrX + 8;
+  statusItems.forEach(s => { ptxt(s, sxoff, scrY + scrH - 5, 7, 'rgba(150,120,200,.6)', 'JetBrains Mono'); sxoff += s.length * 5 + 20; });
+  cx.globalAlpha = 1;
+}
+
+/* ════════ SCENE 2: CLIENT MEETING ════════ */
+function drawClient(p, t, alpha) {
+  if (alpha <= 0.01) return;
+  cx.globalAlpha = alpha;
+  pr(0, 0, W, H, 'rgba(14,18,28,.98)');
+  const floorY = H * 0.72;
+  pr(0, floorY, W, H - floorY, 'rgba(20,24,36,.9)');
+  cx.globalAlpha = alpha * 0.2;
+  for (let xi = 0; xi < W; xi += 40) for (let yi = floorY; yi < H; yi += 40) pr(xi, yi, 38, 38, 'rgba(28,34,48,.5)');
+  cx.globalAlpha = alpha;
+  pr(0, floorY, W, 2, 'rgba(255,255,255,.05)');
+
+  const wX = W * 0.04, wY = H * 0.08, wW = W * 0.22, wH = H * 0.55;
+  pr(wX - 4, wY - 4, wW + 8, wH + 8, 'rgba(30,36,52,.8)');
+  pr(wX, wY, wW, wH, 'rgba(12,14,24,.6)');
+  pr(wX + wW * 0.5 - 1, wY, 2, wH, 'rgba(30,36,52,.9)');
+  pr(wX, wY + wH * 0.35 - 1, wW, 2, 'rgba(30,36,52,.9)');
+  pr(wX, wY + wH * 0.7 - 1, wW, 2, 'rgba(30,36,52,.9)');
+
+  const tabX = W * 0.15, tabY = H * 0.48, tabW = W * 0.7;
+  pr(tabX, tabY, tabW, 22, 'rgba(30,38,55,.95)');
+  pr(tabX, tabY, tabW, 3, 'rgba(255,255,255,.06)');
+  pr(tabX + 10, tabY + 22, 10, H - tabY - 22, 'rgba(24,30,42,.8)');
+  pr(tabX + tabW - 20, tabY + 22, 10, H - tabY - 22, 'rgba(24,30,42,.8)');
+
+  for (let li = 0; li < 3; li++) {
+    const lx = tabX + tabW * 0.2 + li * tabW * 0.22, ly = tabY - 35;
+    pr(lx, ly + 20, 50, 4, 'rgba(24,28,40,.95)');
+    pr(lx + 5, ly, 40, 22, 'rgba(18,22,34,.95)');
+    pr(lx + 5, ly, 40, 22, 'rgba(6,4,16,.8)');
+  }
+
+  const devX = W * 0.3, devY = floorY - 80;
+  pr(devX - 12, devY + 10, 24, 30, 'rgba(44,50,66,.9)');
+  pr(devX - 8, devY, 16, 14, '#0ea5e9');
+  pr(devX - 5, devY + 4, 3, 3, '#000'); pr(devX + 3, devY + 4, 3, 3, '#000');
+  pr(devX - 22, devY + 14, 10, 4, 'rgba(44,50,66,.8)');
+  pr(devX + 12, devY + 14, 10, 4, 'rgba(44,50,66,.8)');
+
+  npc.phase += 0.02;
+  const npcX = ~~(W * 0.68), npcYY = floorY - 90;
+  pr(npcX - 14, npcYY + 10, 28, 32, 'rgba(38,44,58,.95)');
+  pr(npcX - 10, npcYY + 10, 8, 20, 'rgba(180,190,210,.15)');
+  pr(npcX + 2, npcYY + 10, 8, 20, 'rgba(180,190,210,.15)');
+  pr(npcX - 8, npcYY, 16, 14, 'rgba(220,180,140,.85)');
+  pr(npcX - 5, npcYY + 3, 3, 3, '#1a0f05'); pr(npcX + 3, npcYY + 3, 3, 3, '#1a0f05');
+  pr(npcX - 1, npcYY + 14, 4, 18, 'rgba(200,50,80,.8)');
+  const gesture = Math.sin(npc.phase) * 8;
+  pr(npcX - 24, npcYY + 14 + gesture, 10, 4, 'rgba(38,44,58,.9)');
+  pr(npcX + 14, npcYY + 14 - gesture, 10, 4, 'rgba(38,44,58,.9)');
+
+  npcBubbleT += 0.015;
+  const msg = npcTalk[~~(npcBubbleT * 0.5) % npcTalk.length];
+  const bubX = npcX - 90, bubY = npcYY - 70;
+  pr(bubX, bubY, 140, 46, 'rgba(240,240,255,.95)');
+  pr(bubX, bubY + 46, 16, 10, 'rgba(240,240,255,.95)');
+  ptxt(msg, bubX + 6, bubY + 16, 6, '#1a0f2e');
+
+  const wbX = W * 0.78, wbY = H * 0.1, wbW = W * 0.18;
+  pr(wbX - 3, wbY - 3, wbW + 6, H * 0.5 + 6, 'rgba(30,36,48,.8)');
+  pr(wbX, wbY, wbW, H * 0.5, 'rgba(245,240,255,.06)');
+  ptxt('СРОК:', wbX + 6, wbY + 20, 7, 'rgba(255,80,80,.6)', 'JetBrains Mono');
+  ptxt('3 ДНЯ', wbX + 8, wbY + 36, 8, 'rgba(255,80,80,.8)', 'JetBrains Mono');
+  cx.globalAlpha = 1;
+}
+
+/* ════════ SCENE 3: DEPLOY ════════ */
+function drawDeploy(p, t, alpha) {
+  if (alpha <= 0.01) return;
+  cx.globalAlpha = alpha;
+  pr(0, 0, W, H, 'rgba(6,8,18,.98)');
+
+  stars.forEach(s => {
+    s.twinkle += 0.025 * s.speed;
+    const ta = 0.2 + Math.sin(s.twinkle) * 0.18;
+    cx.globalAlpha = alpha * ta * 0.7;
+    cx.fillStyle = '#fff';
+    cx.fillRect(~~(s.x * W), ~~(s.y * H * 0.35), ~~s.size, ~~s.size);
+  });
+  cx.globalAlpha = alpha;
+
+  for (let i = 0; i < 20; i++) {
+    const px = ((i * W / 20 + t * 30 * (1 + i * 0.1)) % W);
+    const py = H * 0.35 + Math.sin(t * 1.5 + i) * H * 0.06 + i * (H * 0.04);
+    cx.globalAlpha = alpha * (0.2 + 0.2 * Math.sin(t * 3 + i));
+    pr(px, py, 4, 4, ['#0ea5e9', '#a78bfa', '#22d3ee', '#fbbf24'][i % 4]);
+    cx.globalAlpha = alpha;
+  }
+
+  const rackY = H * 0.15, rackH = H * 0.55;
+  serverRacks.forEach((rack, ri) => {
+    const rx = W * 0.08 + ri * (W * 0.17), rw = W * 0.13;
+    pr(rx, rackY, rw, rackH, 'rgba(14,18,28,.95)');
+    pr(rx, rackY, rw, 2, 'rgba(255,255,255,.04)');
+    ptxt(`SVR-0${ri + 1}`, rx + 4, rackY + 12, 6, 'rgba(100,80,160,.5)', 'JetBrains Mono');
+    for (let si = 0; si < 8; si++) {
+      const sly = rackY + 20 + si * ((rackH - 30) / 8);
+      pr(rx + 4, sly, rw - 8, 14, 'rgba(18,22,34,.9)');
+      for (let li = 0; li < 4; li++) {
+        const ledPhase = rack.ledPhase + si * 0.7 + li * 0.3 + t * 3;
+        const lit = Math.sin(ledPhase) > 0.2;
+        const ledCol = lit ? 'rgba(0,255,100,.8)' : 'rgba(0,60,30,.3)';
+        pr(rx + 8 + li * 8, sly + 5, 4, 4, ledCol);
+      }
+      const barW = rw - 30, barFill = (0.4 + Math.sin(t * 1.5 + si + ri) * 0.3) * barW;
+      pr(rx + rw - barW - 6, sly + 5, barW, 4, 'rgba(255,255,255,.04)');
+      pr(rx + rw - barW - 6, sly + 5, ~~barFill, 4, 'rgba(0,200,255,.5)');
+    }
+    const topBlink = Math.sin(t * 2 + ri) > 0.5;
+    pr(rx + rw * 0.5 - 3, rackY - 10, 6, 8, topBlink ? 'rgba(14,165,233,.8)' : 'rgba(0,60,100,.4)');
+  });
+
+  const devX2 = W * 0.5, devY2 = H * 0.7;
+  pr(devX2 - 80, devY2 + 30, 160, 10, 'rgba(24,28,40,.9)');
+  pr(devX2 - 10, devY2, 20, 12, '#0ea5e9');
+  pr(devX2 - 12, devY2 + 12, 24, 22, 'rgba(40,46,62,.9)');
+  pr(devX2 - 7, devY2 + 4, 5, 2, '#000'); pr(devX2 + 2, devY2 + 4, 5, 2, '#000');
+  pr(devX2 + 30, devY2 + 22, 14, 14, 'rgba(38,44,58,.9)');
+  pr(devX2 + 30, devY2 + 22, 14, 3, 'rgba(54,60,76,.8)');
+  pr(devX2 + 30, devY2 + 26, 14, 10, 'rgba(160,80,40,.4)');
+
+  const termX = devX2 - 70, termY = devY2 - 75;
+  pr(termX - 3, termY - 3, 146, 76, 'rgba(20,24,36,.95)');
+  pr(termX, termY, 140, 70, 'rgba(4,3,12,.98)');
+  pr(termX, termY, 140, 1, 'rgba(14,165,233,.3)');
+  const deployLines = [
+    { t: 0.72, txt: '$ git push origin main', c: '#a78bfa' },
+    { t: 0.76, txt: '> Деплой на прод...', c: 'rgba(255,255,255,.5)' },
+    { t: 0.80, txt: '✓ Build: 2.3s', c: '#00ff80' },
+    { t: 0.84, txt: '✓ Tests: 47/47 ok', c: '#00ff80' },
+    { t: 0.88, txt: '✓ CDN purge OK', c: '#00ff80' },
+    { t: 0.93, txt: '🇷🇺 LIVE! babaka.dev', c: '#fbbf24' },
+  ];
+  deployLines.forEach((dl, i) => {
+    if (p < dl.t) return;
+    const visChars = ~~(range(p, dl.t, dl.t + 0.04, 0, 1) * dl.txt.length);
+    ptxt(dl.txt.slice(0, visChars), termX + 6, termY + 12 + i * 10, 7, dl.col, 'JetBrains Mono');
+  });
+  const depProg = range(p, 0.76, 0.94, 0, 1);
+  pr(termX + 4, termY + 62, 132, 6, 'rgba(255,255,255,.05)');
+  pr(termX + 4, termY + 62, ~~(132 * depProg), 6, 'rgba(0,255,100,.7)');
+
+  ptxt('03:27', W * 0.88, H * 0.08, 12, 'rgba(14,165,233,.35)', 'JetBrains Mono');
+  ptxt('AM', W * 0.88 + 8, H * 0.08 + 14, 7, 'rgba(14,165,233,.2)', 'JetBrains Mono');
+
+  if (p > 0.93 && ~~(t * 20) % 4 === 0) {
+    for (let i = 0; i < 6; i++)
+      addParticle(devX2 + rand(-40, 40), devY2, rand(-3, 3), rand(-6, -2), 60, 4, ['#fbbf24', '#0ea5e9', '#f59e0b', '#a78bfa'][~~rand(0, 4)]);
+  }
+  cx.globalAlpha = 1;
+}
+
+/* ════════ SCENE ALPHA ════════ */
+const SCENES = [
+  { lo: 0, hi: 0.25 },
+  { lo: 0.22, hi: 0.52 },
+  { lo: 0.50, hi: 0.74 },
+  { lo: 0.72, hi: 1 },
+];
+function sceneAlpha(idx, p) {
+  const s = SCENES[idx], fadeW = 0.015;
+  if (p < s.lo - fadeW || p > s.hi + fadeW) return 0;
+  if (p < s.lo) return (p - (s.lo - fadeW)) / fadeW;
+  if (p > s.hi) return 1 - ((p - s.hi) / fadeW);
+  return 1;
+}
+
+/* ════════ MAIN RENDER LOOP ════════ */
+let raf;
+function frame(ts) {
+  raf = requestAnimationFrame(frame);
+  const t = ts * 0.001;
+  sp = lerp(sp, tp, 0.92);
+  cx.clearRect(0, 0, W, H);
+
+  drawMorning(sp, t, sceneAlpha(0, sp));
+  drawCoding(sp, t, sceneAlpha(1, sp));
+  drawClient(sp, t, sceneAlpha(2, sp));
+  drawDeploy(sp, t, sceneAlpha(3, sp));
+  updateParticles();
+}
+requestAnimationFrame(frame);
+
+/* ════════ UI LOGIC ════════ */
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(el => {
+        el.style.setProperty('--w', el.dataset.w + '%');
+        el.classList.add('visible');
+      });
+    }
+  });
+}, { threshold: 0.3 });
+if (document.querySelector('#skills')) skillObserver.observe(document.querySelector('#skills'));
+
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-section').forEach(el => fadeObserver.observe(el));
+
+const navLinks = document.querySelectorAll('nav a');
+const sectionIds = ['hero', 'skills', 'services', 'contact'];
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const idx = sectionIds.indexOf(e.target.id);
+      if (idx >= 0) navLinks[idx].classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+sectionIds.forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+</script>
+
+</body>
+</html>
